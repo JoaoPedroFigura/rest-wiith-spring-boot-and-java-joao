@@ -3,23 +3,23 @@ package br.com.joao.services;
 import br.com.joao.exception.ResourceNotFoundException;
 import br.com.joao.model.Person;
 import br.com.joao.repository.PersonRepository;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.logging.Logger;
+import org.slf4j.Logger;
+
 
 @Service
 public class PersonServices {
 
     private final AtomicLong counter = new AtomicLong();
-    private Logger logger = Logger.getLogger((PersonServices.class.getName()));
+    private Logger logger = LoggerFactory.getLogger((PersonServices.class.getName()));
 
     @Autowired
     PersonRepository repository;
-
-
-
+    
     public List<Person> findAll() {
 
         logger.info("Finding all People!");
@@ -41,13 +41,13 @@ public class PersonServices {
     public Person update(Person person){
         logger.info("Updating one Person!");
 
-        Person entitty = repository.findById(person.getId()).
+        Person entity = repository.findById(person.getId()).
                 orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
 
-        entitty.setFirstName(person.getFirstName());
-        entitty.setLastName(person.getLastName());
-        entitty.setAddress(person.getAddress());
-        entitty.setGender(person.getGender());
+        entity.setFirstName(person.getFirstName());
+        entity.setLastName(person.getLastName());
+        entity.setAddress(person.getAddress());
+        entity.setGender(person.getGender());
 
         return repository.save(person);
     }
@@ -55,10 +55,10 @@ public class PersonServices {
     public void delete(Long id) {
         logger.info("Deleting one person!");
 
-        Person entitty = repository.findById(id).
+        Person entity = repository.findById(id).
                 orElseThrow(() -> new ResourceNotFoundException("No records found for this ID!"));
 
-        repository.delete(entitty);
+        repository.delete(entity);
 
     }
 }

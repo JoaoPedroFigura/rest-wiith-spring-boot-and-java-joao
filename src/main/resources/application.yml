@@ -13,3 +13,8 @@ spring:
       hibernate:
     show_sql: false
     open-in-view: false
+logging:
+  level:
+    #root: DEBUG
+    # Geralmente é o melhor a se deixar, mas as por vezes o trace e debug
+     br.com.joao: DEBUG
